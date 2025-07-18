@@ -10,7 +10,10 @@ At startup, the activation manager executes (via `gee.adb`), initializing its in
 
 ## Activation Log
 
-The activation log is a protected object with atomic `Read` and `Write` procedures used to store and retrieve activation counts (presumably of tasks in the system) and the last activation time (of any task in the system).
+The activation log is a protected object with atomic `Read` and `Write` procedures used to store and retrieve activation counts and the last activation time. 
+
+Since `Write` is called by the [external event server](#external-event-server), the count stands for the number of times the 
+server has processed an event (i.e., the number of times the [event queue](#event-queue) has been signaled), and relatedly, the last activation time is the last time the server processed an event.
 
 Its priority ceiling equals that of the [activation log reader](#activation-log-reader). Both `Read` and `Write` are procedures, meaning they are immediately and synchronously invoked by the caller (which, being a protected object, holds the lock on the activation log).
 
@@ -24,7 +27,9 @@ It uses an Ada local suspension object to handle release and wait events, provid
 
 The auxiliary package contains functions implementing an arbitrary activation criterion for sporadic tasks (`Due_Activation` and `Check_Due`).
 
-Currently, `Due_Activation` returns `True` after a certain request counter threshold cyclically. For instance, it is set to fire every 5 requests on the 3rd request (middle). `Check_Due` similarly returns `True` whenever the number of runs `Run_Count` is an exact multiple of `Factor`.
+Currently: 
+- `Due_Activation` returns `True` after a certain request counter threshold cyclically, based on a counter of type `Range_Counter`, that goes from 0 to 4. For instance, it is set to fire every 5 requests on the 2nd request (where 2 is the `Param` required by the function); 
+- `Check_Due` similarly returns `True` whenever the number of runs (a counter of type `Run_Counter`, that goes from 0 to 999) is an exact multiple of `Factor` (a natural constant, currently set to 3).
 
 ## Event Queue
 
@@ -60,7 +65,11 @@ Support for a consistency check that may fail and trigger an exception exists bu
 
 ## Regular Producer
 
-The regular producer is a periodic task that runs its `Regular_Producer_Operation` periodically. This operation first executes a predetermined workload (using `Small_Whetstone`), then, considering the criteria specified in [auxiliary](#auxiliary), releases the [on-call producer](#on-call-producer) (using its `Start` function) and the [activation log reader](#activation-log-reader) (using its `Signal` procedure).
+The regular producer is a periodic task that runs its `Regular_Producer_Operation` periodically. 
+This operation:
+- first executes a predetermined workload (using `Small_Whetstone`); 
+- then, considering the criteria specified in [auxiliary](#auxiliary) `Due_Activation` with a parameter of 2, releases the [on-call producer](#on-call-producer) (using its `Start` function, that wraps the call to `Deposit` on the [request buffer](#request-buffer));
+- and, considering the criteria specified in [auxiliary](#auxiliary) `Check_Due`, the [activation log reader](#activation-log-reader) (using its `Signal` procedure).
 
 ## System Architecture
 
