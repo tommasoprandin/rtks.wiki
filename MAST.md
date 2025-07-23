@@ -1,6 +1,7 @@
 # **MAST Model**
 
 This document provides a general overview on MAST Model, a model for real-time systems in order to analyze and check the timing behavior of the applications, including schedulability anbalysis with hard timing requirements.
+
 --- 
 ## **Processing Resources**
 *Processing resources* represent resources that are capable of executing abstract activities. In our case, we have a single processing resource: *CPU*.
