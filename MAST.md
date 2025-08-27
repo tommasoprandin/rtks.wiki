@@ -22,7 +22,7 @@ Processing_Resource (
 ```
 We need to provide:
 - range of interrupt priorities: `Last_System_Priority` < ..<= `Last_Interrupt_Priority`;
-- ISR (*Interrupt Service Routine*) Overhead: just the execution time of the handler that runs at hardware interrupt priorities (application interrupt handlers are not considered here). The overhead include also the management of the ECT (&Execution Time Clock*);
+- ISR (*Interrupt Service Routine*) Overhead: just the overhead of the switch (neither the interrupt handlers that run at hardware and software priorities). It includes the management of the ECT (&Execution Time Clock*);
 - *System Timer*: in our application we will use a Ticker.  
     Its `Period` corresponds to the max delay that self-suspended tasks can experience.  
     *MAST* accounts the scheduler as a periodic task τ₀ whose period is *p₀*, and this task has the highest priority among all tasks in the system. It’s execution time *c₀* corresponds to the amount of time the scheduler takes to service the clock interrupt (this time is spent even when there is no job in the pending queue), measured as the time taken to execute *Timer Interrupt Handler* (its WCET is provided as `Worst_Overhead`).
