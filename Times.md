@@ -38,3 +38,27 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 | OCP Activation | 2903 |
 | Check Due | 208 |
 | ALR Signal | 1982 |
+
+### Systick
+
+Worst case: 702 ns (but only on first invocation 0 on others: need to check).
+
+### ISR Switch
+
+Worst case: 2732 ns (always the same on all invocation)
+
+### Delay Until
+
+Worst case: 865 ns (always the same)
+
+### Signal RTIC
+
+Worst case: 4160 ns (worst case on first invocation, then always 4029 ns)
+
+### Task Semaphore
+
+Worst case: 4178 ns (worst case on first invocation, then always 4059 ns)
+
+### Event Queue
+
+Worst case: 4101 ns (again on first invocation, then always 3982 ns)
