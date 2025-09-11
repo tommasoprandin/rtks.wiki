@@ -38,10 +38,16 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 | OCP Activation | 2903 |
 | Check Due | 208 |
 | ALR Signal | 1982 |
+| Cancel Deadline | 273 |
+| RP Cancel Deadline | 8314 |
 
 ### Systick
 
 Worst case: 702 ns (but only on first invocation 0 on others: need to check).
+
+### Systick Overhead
+
+Worst case: 32 ns
 
 ### ISR Switch
 
@@ -62,3 +68,4 @@ Worst case: 4178 ns (worst case on first invocation, then always 4059 ns)
 ### Event Queue
 
 Worst case: 4101 ns (again on first invocation, then always 3982 ns)
+
