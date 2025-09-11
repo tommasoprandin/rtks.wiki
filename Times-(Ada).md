@@ -45,8 +45,4 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 
 ### Delay Until
 
-### Signal RTIC
-
-### Task Semaphore
-
-### Event Queue
+### Context-Switch
