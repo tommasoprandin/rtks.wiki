@@ -24,7 +24,7 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 | Operation | Time (s) |
 | - | - |
 | RB Extract | 0.000001361 |
-| Extract Workload | ?? |
+| Extract Workload | 0.000004760 |
 | Small Whetstone | 0.142587739 |
 | Put Line | 0.000007406 |
 
