@@ -14,14 +14,14 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 
 ### External Event Server
 
-| Operation | Time (ns) |
+| Operation | Time (s) |
 | - | - |
 | AL Write | 0.000001678 |
 | EES Write | 0.000003322 |
 
 ### On-Call Producer
 
-| Operation | Time (ns) |
+| Operation | Time (s) |
 | - | - |
 | RB Extract | 0.000001361 |
 | Extract Workload | ?? |
@@ -30,12 +30,12 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 
 ### Regular Producer
 
-| Operation | Time (ns) |
+| Operation | Time (s) |
 | - | - |
 | Small Whetstone | 0.140645206 |
 | Due Activation | 0.000001344 |
 | RB Deposit | 0.000003583 |
-| OCP Activation | 0.000001700 |
+| OCP Activation | 0.000005283 |
 | Check Due | 0.000001372 |
 | ALR Signal | 0.000006922 |
 
