@@ -41,13 +41,9 @@ The worst case is obtained by picking the maximum among 100 jobs of the task.
 | Cancel Deadline | 273 |
 | RP Cancel Deadline | 8314 |
 
-### Systick
-
-Worst case: 702 ns (but only on first invocation 0 on others: need to check).
-
 ### Systick Overhead
 
-Worst case: 32 ns
+Worst case: 702 ns 
 
 ### ISR Switch
 
