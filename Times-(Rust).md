@@ -71,7 +71,7 @@ Worst case: 4101 ns (again on first invocation, then always 3982 ns)
 
 ### Spawn Overhead
 
-Worst case: 148 ns (constant for all invocations)
+Best case: 148 ns (constant for all invocations)
 
 ### Context-Switch
 
