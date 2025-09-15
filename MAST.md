@@ -97,26 +97,30 @@ They may have a list of shared resources that have to be acquired before executi
 
 - **composite**: they represent an operation composed of an ordered sequence of other operations (*simple* or *composite*).
 
-    Operation (
-        Type => Composite,
-        Name => name_composite_operation,
-        Composite_Operation_List =>
-            ( name_simple_operation1,
-            name_simple_operation2,
-            name_composite_operation));    
-In this case, there is no sense in providing a WCET, since it is the sum of the WCETs of the operations in the list. 
+>'''
+>      Operation (
+>         Type => Composite,
+>         Name => name_composite_operation,
+>         Composite_Operation_List =>
+>             ( name_simple_operation1,
+>             name_simple_operation2,
+>             name_composite_operation));    
+> '''
+> In this case, there is no sense in providing a WCET, since it is the sum of the WCETs of the operations in the list. 
 
 - **enclosing**: similar to *composite*, but in this case the `Worst_Case_Execution_Time` is provided, in order to account overheads associated with inner operations.
 
-    Operation (
-        Type => Enclosing,
-        Name => name_enclosing_operation,
-        Worst_Case_Execution_Time=> 6.000E-06,
-        Composite_Operation_List =>
-            ( simple_operation1,
-            simple_operation2,
-            composite_operation));
-Each protected method (that is a *simple* operation) has an *enclosing* operation that wraps it, taking into account the runtime overhead of acquiring and releasing the lock on the protected object (or of other overheads).
+> '''
+>     Operation (
+>         Type => Enclosing,
+>         Name => name_enclosing_operation,
+>         Worst_Case_Execution_Time=> 6.000E-06,
+>         Composite_Operation_List =>
+>             ( simple_operation1,
+>             simple_operation2,
+>             composite_operation));
+> '''
+> Each protected method (that is a *simple* operation) has an *enclosing* operation that wraps it, taking into account the runtime overhead of acquiring and releasing the lock on the protected object (or of other overheads).
 
 Notes: By defining `Small_Whetstone` as a *simple* operation, we can easily test the system with different workloads factors by changing the `Worst_Case_Execution_Time` parameter (under the assumption that the corresponding workload does not modify other overheads).
 
