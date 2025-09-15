@@ -93,7 +93,7 @@ They may have a list of shared resources that have to be acquired before executi
 >         Shared_Resources_To_Unlock =>
 >             ( name_shared_resource ),);
 > ```
-The `Worst_Case_Execution_Time` does not include the runtime overhead associated with invoking protected methods (e.g., the time to acquire/release the lock on the protected object).
+> The `Worst_Case_Execution_Time` does not include the runtime overhead associated with invoking protected methods (e.g., the time to acquire/release the lock on the protected object).
 
 - **composite**: they represent an operation composed of an ordered sequence of other operations (*simple* or *composite*).
 
