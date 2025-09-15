@@ -83,6 +83,7 @@ There are 3 classes of operations:
 - **simple**: they are used to model methods of protected objects or simple operations.  
 They may have a list of shared resources that have to be acquired before executing (`Shared_Resources_To_Lock`) and a list of shared resources that are released after execution (`Shared_Resources_To_Unlock`).  
 
+```
     Operation (
         Type => Simple,
         Name => name_simple_operation,
@@ -91,6 +92,7 @@ They may have a list of shared resources that have to be acquired before executi
             ( name_shared_resource ),
         Shared_Resources_To_Unlock =>
             ( name_shared_resource ),);
+```
 The `Worst_Case_Execution_Time` does not include the runtime overhead associated with invoking protected methods (e.g., the time to acquire/release the lock on the protected object).
 
 - **composite**: they represent an operation composed of an ordered sequence of other operations (*simple* or *composite*).
